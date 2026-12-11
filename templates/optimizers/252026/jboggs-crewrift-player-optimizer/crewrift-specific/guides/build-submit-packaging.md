@@ -20,10 +20,10 @@ Adding a new Crewrift player needs only three things wired into the build: a Doc
 Among Them (an Among-Us-style social-deduction game) is configured via JSON (file or COGAME_CONFIG_URI=file://...) with fields including minPlayers, imposterCount, tasksPerPlayer, killCooldownTicks, voteTimerTicks (24 FPS; 6000 ticks = 250s), buttonCalls, mapPath. The tokens array matches the slots array by index (tokens[0] belongs to slots[0]); each slot assigns name, role (crew|imposter), color — keep the arrays aligned or slots get the wrong tokens. Game-specific scenario knobs (imposter count, tasks-per-player, cooldown/timer ticks) often migrate from top-level config fields into a nested server_config dict using camelCase keys the binary expects; verify exact key names against what the server binary parses, not the old Python field names. Coworld authors changing the GAME package (not a policy) must build linux/amd64 game and baseline player images, run `coworld certify <manifest>` before `coworld upload-coworld <manifest>`; the full release flow is wrapped in among_them/upload.sh <version>.
   <sub>sources: bitworld/among_them/README.md, bitworld/among_them/coworld_manifest.json, opencode:ses_21a96eea1ffeNO6oBruFuSTyzN</sub>
 
-#### 4. Crewrift PR/format gotchas: pre-existing prettier drift, blocked Graphite submit
+#### 4. Keep unrelated formatting out of Crewrift PRs and get approval before publishing
 `crewrift` · **negative result** · ⚠ _session-derived, unverified_
 
-Crewrift repo PR/format gotchas: (1) `prettier --check README.md` fails on pre-existing README formatting drift, and running the formatter rewrites unrelated emphasis/list markers — treat as known drift and do NOT include the broad Prettier rewrite in an unrelated patch. (2) `gt submit` (Graphite) is blocked with 'You can only submit to repos synced with Graphite' — when a PR is needed, fall back to `gh pr create` only after explicit human approval per the repo's AGENTS rules, not silently.
+If `prettier --check README.md` reports existing drift, keep unrelated emphasis and list changes out of the patch. Get explicit human approval before pushing a branch or opening a PR with `gh pr create --draft`. Follow the repository's `AGENTS.md`.
   <sub>sources: codex:019ebd2d-defe-7032-b3d7-1b960d832853</sub>
 
 #### 5. Decision: keep the Nim core, reject a near-term no-Nim rewrite

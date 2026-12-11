@@ -570,13 +570,13 @@ on a fixed seed.
   `decide.py`/`pursue_target.py` to `git checkout HEAD --` and bricked a version at
   0.00. Stage only the intended files (sibling player dirs are often dirty). Scrub
   generated test binaries before committing.
-- **[HUMAN GATE] Never push or open a PR unprompted.** When asked, use Graphite
-  stacks (`gt create`/`gt submit --stack`), one reviewable unit per logical piece,
-  reviewing via the GitHub API (`event: COMMENT` — GitHub blocks
-  `REQUEST_CHANGES` on your own PR); the **`bop-it`** skill drives
-  plan→test→green→review→lint→commit→PR. Non-Graphite repos use plain
-  `gh pr create`. Humans merge manually; the agent never self-merges; use
-  merge-gate wait time for read-only research of the next phase.
+- **[HUMAN GATE] Never push or open a PR unprompted.** When asked, push the
+  branch with Git and open a draft with `gh pr create --draft`. For dependent
+  changes, target the default branch first, then each parent branch in turn.
+  Check existing membership before linking the PRs in a GitHub stack. Verify
+  the live order, bases, ancestry and each PR's diff. Use `COMMENT` for reviews
+  on your own PR. The **`bop-it`** skill covers plan→test→green→review→lint→commit→PR.
+  Only humans merge. While waiting, keep research for the next phase read-only.
 - **Look for:** a single coherent commit per experiment, docs reconciled, index
   regenerated cleanly.
 
